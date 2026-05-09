@@ -109,6 +109,40 @@ def histogram_plot(data, bins=50, cols_per_row=3):
 
 
 
+def plot_all_boxplots(df, cols_per_row=3):
+    """
+    Identifica variables numéricas y dibuja un boxplot para cada una.
+    
+    Args:
+        df (pd.DataFrame): El dataset a analizar.
+        cols_per_row (int): Cuántos gráficos mostrar por fila.
+    """
+    numeric_cols = df.select_dtypes(include=['number']).columns.tolist()
+    
+    if not numeric_cols:
+        print("No se encontraron variables numéricas en el dataset.")
+        return
+
+    num_plots = len(numeric_cols)
+    rows = math.ceil(num_plots / cols_per_row)
+    
+    fig, axes = plt.subplots(rows, cols_per_row, figsize=(cols_per_row * 5, rows * 4))
+    axes = axes.flatten() 
+
+    for i, col in enumerate(numeric_cols):
+        sns.boxplot(y=df[col], ax=axes[i], color="skyblue", flierprops={"marker": "o", "markerfacecolor": "red"})
+        axes[i].set_title(f'Boxplot de {col}', fontsize=12)
+        axes[i].set_ylabel('Valor')
+
+    for j in range(i + 1, len(axes)):
+        fig.delaxes(axes[j])
+
+    plt.tight_layout()
+    plt.show()
+
+
+
+
 
 
 
