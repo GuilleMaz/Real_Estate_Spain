@@ -2391,6 +2391,7 @@ window.Quarto = {
   <li><a href="#stackingregressor" id="toc-stackingregressor" class="nav-link" data-scroll-target="#stackingregressor">6. StackingRegressor</a></li>
   <li><a href="#comparativa-final-de-modelos" id="toc-comparativa-final-de-modelos" class="nav-link" data-scroll-target="#comparativa-final-de-modelos">7. Comparativa final de modelos</a></li>
   <li><a href="#h2o" id="toc-h2o" class="nav-link" data-scroll-target="#h2o">8. H2O</a></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones">9. Conclusiones</a></li>
   </ul>
 </nav>
 </div>
@@ -8662,6 +8663,17 @@ Calculando importancia de variables del StackingRegressor...</code></pre>
 </section>
 <section id="h2o" class="level1">
 <h1>8. H2O</h1>
+</section>
+<section id="conclusiones" class="level1">
+<h1>9. Conclusiones</h1>
+<p>El modelo que ofrece el mejor rendimiento final es el Random Forest Regressor, con una configuración de <span class="math inline">\(150\)</span> árboles, min_samples_split=5, min_samples_leaf=2 y profundidad máxima no limitada. Sus resultados muestran una capacidad predictiva alta, con un <span class="math inline">\(R^2\)</span> en test de <span class="math inline">\(0.9145\)</span>, lo que significa que el modelo es capaz de explicar aproximadamente el <span class="math inline">\(91,45\%\)</span> de la variabilidad del precio de la vivienda en datos no vistos.</p>
+<p>La diferencia entre el rendimiento en entrenamiento y test también es razonable. El modelo alcanza un <span class="math inline">\(R^2\)</span> de <span class="math inline">\(0.9610\)</span> en train y un <span class="math inline">\(R^2\)</span> de <span class="math inline">\(0.9145\)</span> en test, por lo que existe cierto ajuste superior sobre los datos de entrenamiento, pero no se observa un sobreajuste excesivo. Esto indica que el modelo generaliza adecuadamente y puede utilizarse como una herramienta fiable para estimar precios en viviendas similares a las observadas en el conjunto de datos.</p>
+<p>Desde el punto de vista de negocio, el error medio absoluto del modelo es de <span class="math inline">\(52.236\)</span> €, lo que implica que, de media, la predicción se desvía en esa cantidad respecto al precio real anunciado. En un mercado inmobiliario urbano, donde los precios pueden alcanzar importes elevados y existe una fuerte dispersión entre zonas y tipologías, este nivel de error puede considerarse razonable para tareas de valoración preliminar, segmentación de activos o apoyo a la toma de decisiones. No obstante, no debería interpretarse como una tasación definitiva, sino como una estimación analítica complementaria.</p>
+<p>La variable más importante del modelo es <code>CONSTRUCTEDAREA</code>, con una importancia aproximada de <span class="math inline">\(0.70\)</span>. Este resultado es coherente con la lógica del mercado inmobiliario: la superficie construida es uno de los principales determinantes del precio total de una vivienda. A mayor tamaño, mayor suele ser el valor del activo, especialmente cuando se predice el precio absoluto y no el precio por metro cuadrado.</p>
+<p>La segunda variable más relevante es <code>DISTANCE_TO_MAIN_AVENUE</code>, con una importancia cercana a <span class="math inline">\(0.08\)</span>. Esta variable refleja la influencia de la localización y la accesibilidad. Desde una perspectiva comercial, la proximidad a vías principales puede estar asociada a mejor conexión, mayor disponibilidad de servicios, transporte, actividad económica y visibilidad del entorno. Por tanto, el modelo está capturando que el precio no depende únicamente de las características físicas del inmueble, sino también de su posición dentro de la ciudad.</p>
+<p>La tercera variable destacada es <code>CADASTRALQUALITYID</code>, con una importancia aproximada de <span class="math inline">\(0.04\)</span>. Esta variable actúa como indicador de calidad constructiva o categoría catastral del inmueble. Su presencia entre las variables más importantes sugiere que el modelo también incorpora información relacionada con la calidad del edificio, no solo con su tamaño o ubicación. Esto es especialmente relevante para negocio, ya que dos viviendas con la misma superficie pueden tener precios muy distintos si pertenecen a edificios con calidades diferentes.</p>
+<p>En conjunto, el modelo presenta una buena explicatividad desde el punto de vista de negocio. Las variables más influyentes responden a tres dimensiones clave del valor inmobiliario: tamaño del activo, localización/accesibilidad y calidad constructiva. Esta combinación es coherente con la forma en que compradores, vendedores e inversores valoran una vivienda en el mercado real.</p>
+<p>Por tanto, el Random Forest no solo ofrece el mejor rendimiento predictivo, sino que además proporciona una explicación alineada con criterios económicos e inmobiliarios. Esto permite utilizarlo como una herramienta útil para estimar precios, detectar viviendas potencialmente infravaloradas o sobrevaloradas, comparar activos y apoyar decisiones comerciales basadas en datos.</p>
 </section>
 
 </main>
