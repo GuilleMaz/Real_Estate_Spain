@@ -1,0 +1,11 @@
+# Ignorar extensiones de modelos y datos en cualquier carpeta
+*.pkl
+*.joblib
+*.csv
+*.rda
+*.parquet
+
+# Ignorar carpetas enteras de salida o datos procesados
+**/output/
+**/preprocessed/
+**/raw/
